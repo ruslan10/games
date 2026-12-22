@@ -1,0 +1,3 @@
+Speech recognition: PocketSphinx 5.0.4, source commit a9ec4b881de75771d8e6b8ded2823266589cbd5d, https://github.com/cmusphinx/pocketsphinx/tree/v5.0.4. The English model, dictionary and general language model are from that same upstream source tree. See upstream license and model notice in engine/.
+WebAssembly glue: Emscripten 4.0.12, https://github.com/emscripten-core/emscripten/tree/4.0.12, see engine/EMSCRIPTEN-LICENSE.txt.
+The short built-in reference is newly synthesized for this public demonstration using Kokoro v1.0 (https://huggingface.co/hexgrad/Kokoro-82M) via kokoro-onnx (https://github.com/thewh1teagle/kokoro-onnx). No human voice recording or private app asset is included.
