@@ -16,7 +16,7 @@ const testHost=['localhost','127.0.0.1'].includes(location.hostname);
 const scope=()=>{
  if(testHost)return true;
  const from=Date.parse(windowUTC.from),until=Date.parse(windowUTC.until),now=Date.now();
- return location.origin==='https://ruslan10.github.io'&&location.pathname==='/games/speech-check/'&&Number.isFinite(from)&&Number.isFinite(until)&&from<=now&&now<until&&until-from<=36*3600e3;
+ return location.origin==='https://ruslan10.github.io'&&location.pathname==='/games/speech-test/'&&Number.isFinite(from)&&Number.isFinite(until)&&from<=now&&now<until&&until-from<=36*3600e3;
 };
 const path=fragment=>new URL(fragment.replace(/^\//,''),pageRoot).href;
 async function load(file,header={},abort){const r=await fetch(path(file),{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:abort});if(!r.ok)throw Error('asset');const b=await r.arrayBuffer();if(header.sha256){const d=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');if(d!==header.sha256||b.byteLength!==header.bytes)throw Error('integrity');}return b;}
