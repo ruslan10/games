@@ -5,11 +5,12 @@ let pipe, phase='new';
 const check=async pcm=>{
   try {
     const part=segment(pcm);if(part.code)return {status:'uncertain',reason:part.code};
-    if(!part.metrics.segmentFound||part.metrics.separateSignal)return {status:'uncertain',metrics:part.metrics};
-    const r=await pipe(part.pcm,{max_new_tokens:32});
+    const blocked=!part.metrics.segmentFound||part.metrics.separateSignal;
+    // Diagnostic only: also decode the guarded-out audio, trimmed if a segment exists, otherwise whole. Only an enum leaves.
+    const r=await pipe(blocked&&!part.metrics.segmentFound?pcm.slice():part.pcm,{max_new_tokens:32});
     const cleaned=r.text.toLowerCase().trim().replace(/[^a-z ]+/g,' ').trim().replace(/\s+/g,' ');
-    const status=cleaned==='the dog is running'?'target':cleaned==='the dog is jumping'?'alternate':'uncertain';
-    return {status, metrics:part.metrics};
+    const raw=cleaned==='the dog is running'?'target':cleaned==='the dog is jumping'?'alternate':'uncertain';
+    return {status:blocked?'uncertain':raw, unguarded:raw, metrics:part.metrics};
   } finally { pcm.fill(0); }
 };
 async function nativeBlocked(url){
