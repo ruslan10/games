@@ -10,7 +10,7 @@ const check=async pcm=>{
     const r=await pipe(blocked&&!part.metrics.segmentFound?pcm.slice():part.pcm,{max_new_tokens:32});
     const cleaned=r.text.toLowerCase().trim().replace(/[^a-z ]+/g,' ').trim().replace(/\s+/g,' ');
     const raw=cleaned==='the dog is running'?'target':cleaned==='the dog is jumping'?'alternate':'uncertain';
-    return {status:blocked?'uncertain':raw, unguarded:raw, metrics:part.metrics};
+    return {status:part.metrics.segmentFound?raw:'uncertain', unguarded:raw, metrics:part.metrics};
   } finally { pcm.fill(0); }
 };
 async function nativeBlocked(url){
